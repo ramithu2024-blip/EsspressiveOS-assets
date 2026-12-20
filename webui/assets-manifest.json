@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "algorithm": "sha256",
+  "assets": [
+    {
+      "path": "index-20627cf5f867fdbf747bda736aa4a7bc63f8a84dd6314fc953dbf7cafa2ba1b1.html",
+      "sha256": "20627cf5f867fdbf747bda736aa4a7bc63f8a84dd6314fc953dbf7cafa2ba1b1",
+      "media_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "style-bf432bbdc9a8bfcc13c0d12ff1ec47de5054d3bcf1c29442ffc1fa494c1ac843.css",
+      "sha256": "bf432bbdc9a8bfcc13c0d12ff1ec47de5054d3bcf1c29442ffc1fa494c1ac843",
+      "media_type": "text/css; charset=utf-8"
+    }
+  ]
+}

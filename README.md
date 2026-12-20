@@ -45,7 +45,7 @@ compatibility with current firmware/BMF1 consumers.
 ### WebUI files
 
 `webui/index.html` and `webui/style.css` are the normal setup UI source assets.
-The checked-in `index-aa6e458113cb0bc792a0c41a18372c8b2223f3e05b3db7d1d9675a2bf8f5b2b5.html`
+The checked-in `index-20627cf5f867fdbf747bda736aa4a7bc63f8a84dd6314fc953dbf7cafa2ba1b1.html`
 and `style-bf432bbdc9a8bfcc13c0d12ff1ec47de5054d3bcf1c29442ffc1fa494c1ac843.css`
 files are content-addressed snapshots (SHA-256 of exact file bytes); their HTML
 links to the matching stylesheet. Keep unhashed source names in this
@@ -60,6 +60,32 @@ branch, manifest URL, and wallpaper URL. Clock/date font, colour, size,
 position, and cache budget are appearance-manifest settings (see below).
 Firmware integration must validate inputs and must not treat downloaded
 content as trusted executable code merely because it arrived over HTTPS.
+
+### Settings API used by the hosted UI
+
+The UI uses the versioned device endpoint `https://DEVICE/api/v1/settings`:
+
+* `GET` returns a JSON settings object; it must never include Wi-Fi passwords
+  or other secret values.
+* `PUT` accepts the complete settings object and returns the updated object
+  (or `204 No Content`). Fields unknown to this UI are preserved on save.
+* If protected, the device challenges with `401`/`403`. The page then prompts
+  for the device API password and retries using
+  `Authorization: Bearer <password>`. Do not put credentials in URLs, settings
+  JSON, local storage, cookies, or the hosted static files. The password is
+  kept in page memory only while a request is made and is cleared after save
+  or disconnect. It is cleared after every request, so a later save prompts
+  again.
+
+The UI rejects non-HTTPS device origins and sends no cross-origin credentials.
+The device must allow the hosted origin via CORS when serving it from a
+different host. Firmware implementations should enforce authentication on
+both methods and return secrets neither in GET nor in errors. This repository
+documents the frontend contract; it does not implement the device API.
+
+`webui/assets-manifest.json` lists the published HTML/CSS filenames and their
+SHA-256 digests. Verify each downloaded file against its manifest digest before
+trusting a cached copy. The index snapshot links directly to the hashed CSS.
 
 ## Related repositories
 
