@@ -6,26 +6,67 @@ the device downloads that manifest and compact BMF1 glyph batches from the
 URLs in it. Fork this repository to host and customize your own assets without
 changing firmware.
 
+The repository also contains the normal setup WebUI in `webui/`. Firmware
+should keep its small embedded recovery portal for recovery/network setup;
+normal UI files belong here and are fetched from a configured HTTPS source.
+Treat downloaded HTML, CSS, scripts, and manifests as untrusted input unless
+the user has explicitly selected a source they trust. HTTPS protects transport,
+not the publisher or the contents.
+
 ## Fork and publish
 
-1. Fork this repository on GitHub.
+1. Choose an HTTPS static host you trust (a Git hosting raw-content endpoint
+   is one option), or fork this repository there.
 2. Clone your fork and make the appearance changes described below.
 3. Publish the manifest and all of its referenced files on the fork's branch.
-   GitHub's raw-content URLs have this form:
+   A generic static HTTPS URL has the form:
 
    ```text
-   https://raw.githubusercontent.com/OWNER/EsspressiveOS-assets/BRANCH/FILE
+    https://HOST/PATH/FILE
    ```
 
-   Replace `OWNER`, `BRANCH`, and `FILE` with your GitHub username or
-   organization, the branch containing the files (usually `main`), and the
-   file path. The manifest and every resource it references must be reachable
-   over HTTPS. For example, a fork named `my-clock` on branch `main` can use
-   `https://raw.githubusercontent.com/your-name/my-clock/main/appearance.json`.
+   The manifest and every resource it references must be reachable over HTTPS.
+   For this repository on GitHub, for example, the URL is
+   `https://raw.githubusercontent.com/OWNER/EsspressiveOS-assets/main/appearance.json`.
 4. Put the fork manifest URL in the device's central `essos.conf` as
    `appearance_manifest_url` (see [Configure the device](#configure-the-device)).
 
 ## Manifest and appearance options
+
+Use `appearance.schema.json` as the normative schema. Resource names should
+identify their format and role (for example, `wallpaper-<sha256>.rgb565be` and
+`clock-<sha256>.bmf`). Compute SHA-256 over the exact published bytes and use
+the full lowercase 64-character digest in both the filename and any manifest
+identifier field. Content-addressed names avoid stale-cache ambiguity; when
+updating bytes, publish a new name and update all referring URLs. Existing
+`appearance.json`, `font-clock.bmf` and `font-date.bmf` are retained for
+compatibility with current firmware/BMF1 consumers.
+
+### WebUI files
+
+`webui/index.html` and `webui/style.css` are the normal setup UI source assets.
+The checked-in `index-aa6e458113cb0bc792a0c41a18372c8b2223f3e05b3db7d1d9675a2bf8f5b2b5.html`
+and `style-bf432bbdc9a8bfcc13c0d12ff1ec47de5054d3bcf1c29442ffc1fa494c1ac843.css`
+files are content-addressed snapshots (SHA-256 of exact file bytes); their HTML
+links to the matching stylesheet. Keep unhashed source names in this
+repository for editing, and regenerate the snapshots and digest suffixes
+whenever source bytes change. Serve files as `text/html; charset=utf-8` and
+`text/css; charset=utf-8`.
+The embedded recovery page remains firmware-owned and should not be replaced
+by a downloaded UI when the configured source is unavailable or untrusted.
+
+The UI form currently exposes Wi-Fi credentials and the asset repository,
+branch, manifest URL, and wallpaper URL. Clock/date font, colour, size,
+position, and cache budget are appearance-manifest settings (see below).
+Firmware integration must validate inputs and must not treat downloaded
+content as trusted executable code merely because it arrived over HTTPS.
+
+## Related repositories
+
+* [EsspressiveOS firmware](https://github.com/ramithu2024-blip/EsspressiveOS)
+  owns the device, configuration workflow, and embedded recovery portal.
+* [EsspressiveOS app](https://github.com/ramithu2024-blip/EsspressiveOS-app)
+  contains the companion application.
 
 `appearance-v1.json` is the editable source template. `appearance.json` is the
 published manifest consumed by the device. Both use schema version 1; the
