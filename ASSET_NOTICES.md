@@ -2,8 +2,9 @@
 
 ## Fantasque Sans Mono
 
-The bitmap clock/date glyphs in `fantasque-clock-font.bin` are rasterized from
-Fantasque Sans Mono Regular, upstream release v1.8.0:
+The bitmap clock glyphs in `fantasque-clock-font.bin` are rasterized from
+Fantasque Sans Mono Bold at 64px; the 16px date glyphs use Fantasque Sans Mono
+Regular. Both are from upstream release v1.8.0:
 <https://github.com/belluzj/fantasque-sans/releases/tag/v1.8.0>.
 The upstream SIL Open Font License 1.1 notice is preserved in
 `FantasqueSansMono-LICENSE.txt`. The host generator includes only the glyphs
@@ -22,5 +23,6 @@ for attribution or removal.
 
 ## Regeneration
 
-Run `python tools/make_system_assets.py` from the project root. The script
-downloads the cited upstream source files and regenerates the binary assets.
+Run `python tools/make_system_assets.py` from the project root to regenerate
+all binary assets, or add `--font-only` to regenerate just the font pack and
+licence.
