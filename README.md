@@ -113,21 +113,28 @@ applicable license notices when distributing those batches as well.
 
 ## Configure the device
 
-Esspressive OS reads `appearance_manifest_url` from the central `essos.conf`
-configuration. In your **firmware repository**, copy `essos.conf.example` to
-`essos.conf` if you do not already have a local config, then set:
+In your **firmware repository**, copy `essos.conf.example` to the local,
+central `essos.conf` if you do not already have one. Set the owner/repository
+and branch of your fork:
 
 ```ini
-appearance_manifest_url=https://raw.githubusercontent.com/OWNER/EsspressiveOS-assets/BRANCH/appearance.json
+assets_repository=OWNER/REPOSITORY
+assets_branch=BRANCH
 ```
 
-Use your fork owner, repository name, and branch. The `essos.conf` file is
-local configuration and should not be committed; it may contain Wi-Fi
-credentials. Stage/install it using the firmware repository's documented
-configuration workflow. The setup WebUI or serial `manifest <https-url>`
-command can also set the manifest URL. Do not add the setting to this assets
-repository: the central firmware config is where a device chooses its asset
-repository and branch.
+The firmware resolves the manifest automatically as
+`https://raw.githubusercontent.com/OWNER/REPOSITORY/BRANCH/appearance.json`.
+You normally do not need to set a manifest URL directly. If you need a
+different manifest location, `appearance_manifest_url=https://...` is an
+optional explicit override. The setup WebUI exposes the repository and branch
+settings too; the serial `manifest <https-url>` command can set an explicit
+URL override.
+
+The `essos.conf` file is local configuration and should not be committed; it
+may contain Wi-Fi credentials. Stage/install it using the firmware
+repository's documented configuration workflow. Do not add these device
+settings to this assets repository: use the firmware repository's central
+`essos.conf` to select your fork and branch.
 
 ## Files
 
