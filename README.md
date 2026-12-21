@@ -109,17 +109,25 @@ The top-level fields are:
 | `font_cache_limit_bytes` | Device cache budget, from 49,152 through 1,048,576 bytes. |
 | `clock` | Clock font and placement settings. |
 | `date` | Date font and placement settings. |
+| `status_bar` | Wi-Fi and optional companion icon size, colour, and center positions. |
 
 Each `clock` and `date` object has `family`, `weight`, `size`, `color`,
 `center_x`, `baseline_y`, and `batch_url`. The source template additionally
 has `source`, used only by the generator.
 
 Icons use official Nerd Fonts codepoints, never hand-drawn approximations.
-`wifi_sync`, `wifi_alert`, and `wifi_cog` are the only persistent icon batches;
-other declared icon batches are fetched when requested and kept in RAM only.
+Status glyphs are rasterized at 48px from the bold official FantasqueSansM
+Nerd Font face, producing roughly 24×24px antialiased bitmaps (glyph metrics
+vary slightly). The source `status_bar.wifi.size` controls the six Wi-Fi
+state glyphs; `status_bar.companion.size` controls `nf-md-connection`.
+`status_bar` colour and center coordinates are applied by firmware and the
+companion simulator.
+
+All seven declared status icon batches are persistent because any may be
+selected without downloading in the display loop.
 The generator checks both selected text fonts for all requested icon
 codepoints. It uses the selected font for icons only when coverage is complete;
-otherwise it rasterizes icons from the official FantasqueSansM Nerd Font
+otherwise it rasterizes icons from the official bold FantasqueSansM Nerd Font
 fallback. Set `icon_font` in the source manifest to an explicit local font path
 to override automatic selection. This path is generation-time metadata: only
 small antialiased glyph batches are published, never a complete font file.
@@ -186,18 +194,20 @@ The stock Wi-Fi icon names map to official Nerd Fonts codepoints:
 
 | Name | Codepoint | Cache |
 | --- | --- | --- |
-| `nf-md-wifi` | U+F05A9 | RAM only |
-| `nf-md-wifi_lock` | U+F16BF | RAM only |
-| `nf-md-wifi_lock_open` | U+F16C0 | RAM only |
+| `nf-md-wifi` | U+F05A9 | persistent |
+| `nf-md-wifi_lock` | U+F16BF | persistent |
+| `nf-md-wifi_lock_open` | U+F16C0 | persistent |
 | `nf-md-wifi_cog` | U+F16BE | persistent |
 | `nf-md-wifi_alert` | U+F16B5 | persistent |
 | `nf-md-wifi_sync` | U+F16C7 | persistent |
-| `nf-md-connection` | U+F1616 | RAM only |
+| `nf-md-connection` | U+F1616 | persistent |
 
-Only the three `nf-md-wifi_cog`, `nf-md-wifi_alert`, and `nf-md-wifi_sync`
-entries may set `persistent: true`. Other icon batches are
-fetched when requested, held in RAM, and explicitly released by the firmware
-when no longer needed. They are not downloaded in the display render loop.
+The Wi-Fi state mapping is: secured connection → `wifi_lock`, open connection
+→ `wifi_lock_open`, connecting → `wifi_sync`, connection error →
+`wifi_alert`, configuration required → `wifi_cog`, and connected with unknown
+security → `wifi`. `nf-md-connection` appears only for an active companion
+session. The current firmware has no paired companion session transport, so it
+does not infer app presence from an ordinary Wi-Fi client.
 The generator checks actual cmap coverage of the selected text font(s); if
 they do not contain all icon glyphs, it automatically uses the official
 FantasqueSansM Nerd Font fallback. Set `icon_font` in the input manifest to a

@@ -2,6 +2,20 @@
   "schema": 1,
   "wallpaper_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/storm-240x240-rgb565be.bin",
   "font_cache_limit_bytes": 1048576,
+  "status_bar": {
+    "wifi": {
+      "size": 48,
+      "color": "#cdd6f4",
+      "center_x": 120,
+      "center_y": 32
+    },
+    "companion": {
+      "size": 48,
+      "color": "#89dceb",
+      "center_x": 160,
+      "center_y": 32
+    }
+  },
   "clock": {
     "family": "Fantasque Sans Mono",
     "weight": "Bold",

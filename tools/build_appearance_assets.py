@@ -21,7 +21,7 @@ NERD_GLYPHS = {
     "nf-md-wifi_alert": 0xF16B5, "nf-md-wifi_sync": 0xF16C7,
     "nf-md-connection": 0xF1616,
 }
-FALLBACK_ICON_FONT = Path("/usr/share/fonts/TTF/FantasqueSansMNerdFontMono-Regular.ttf")
+FALLBACK_ICON_FONT = Path("/usr/share/fonts/TTF/FantasqueSansMNerdFontMono-Bold.ttf")
 HEADER = struct.Struct("<4sBBHI")       # 12 bytes; BMF2 widens codepoints
 RECORD_V1 = struct.Struct("<HBBbbBHH")  # 11 bytes
 RECORD_V2 = struct.Struct("<IBBbbBHH")  # 13 bytes
@@ -91,7 +91,11 @@ def build(manifest_path: Path, output: Path,
         filename = f"font-{name}-{hashlib.sha256(batch).hexdigest()}.bmf"
         (output / filename).write_bytes(batch)
         text_files[name] = filename
-    requested = {**{name: {"codepoint": cp, "size": 20}
+    status_bar = manifest.get("status_bar", {})
+    wifi_size = int(status_bar.get("wifi", {}).get("size", 48))
+    companion_size = int(status_bar.get("companion", {}).get("size", 48))
+    requested = {**{name: {"codepoint": cp,
+                           "size": companion_size if name == "nf-md-connection" else wifi_size}
                     for name, cp in NERD_GLYPHS.items()}, **manifest.get("icons", {})}
     needed = {int(item["codepoint"]) for item in requested.values()}
     faces = [local_font(manifest_path, manifest[name]["source"])
@@ -125,8 +129,10 @@ def build(manifest_path: Path, output: Path,
         name: {"codepoint": int(item["codepoint"]),
                "size": int(item.get("size", 20)),
                 "batch_url": icon_files[name],
-                "persistent": name in {"nf-md-wifi_sync", "nf-md-wifi_alert",
-                                       "nf-md-wifi_cog"}}
+               "persistent": name in {"nf-md-wifi", "nf-md-wifi_lock",
+                                      "nf-md-wifi_lock_open", "nf-md-wifi_sync",
+                                      "nf-md-wifi_alert", "nf-md-wifi_cog",
+                                      "nf-md-connection"}}
         for name, item in requested.items()
     }
     # The override names the source face used to rasterize icons. The device
@@ -134,7 +140,7 @@ def build(manifest_path: Path, output: Path,
     published["icon_font"] = (
         "explicit icon-font override" if override else
         "selected text font" if icon_source in faces else
-        "FantasqueSansM Nerd Font fallback"
+        "FantasqueSansM Nerd Font Bold fallback"
     )
     (output / "appearance-v1.json").write_text(json.dumps(published, indent=2) + "\n", encoding="utf-8")
 

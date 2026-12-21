@@ -2,6 +2,20 @@
   "schema": 1,
   "wallpaper_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/storm-240x240-rgb565be.bin",
   "font_cache_limit_bytes": 1048576,
+  "status_bar": {
+    "wifi": {
+      "size": 48,
+      "color": "#cdd6f4",
+      "center_x": 120,
+      "center_y": 32
+    },
+    "companion": {
+      "size": 48,
+      "color": "#89dceb",
+      "center_x": 160,
+      "center_y": 32
+    }
+  },
   "clock": {
     "family": "Fantasque Sans Mono",
     "weight": "Bold",
@@ -23,46 +37,46 @@
   "icons": {
     "nf-md-wifi": {
       "codepoint": 984489,
-      "size": 20,
-      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi-893874470e33ffadb1a333bd563747bd1192b14461335d075f5f721c62e3a333.bmf",
-      "persistent": false
+      "size": 48,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi-c707b01b9ede039142d9bc3df048f81efc268bef30785363d5099454909ea570.bmf",
+      "persistent": true
     },
     "nf-md-wifi_lock": {
       "codepoint": 988863,
-      "size": 20,
-      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_lock-9b1b70f22c6b01dffe13dd85a38c949b6df7a2537fe91acc68ac381b5b7dd45b.bmf",
-      "persistent": false
+      "size": 48,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_lock-b8d32fa68439d32aa4151cdf3185f62cdebfae49864bd93eafd0932146844169.bmf",
+      "persistent": true
     },
     "nf-md-wifi_lock_open": {
       "codepoint": 988864,
-      "size": 20,
-      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_lock_open-6fcd86109548814eb3547920e877499cb82a46b356c9a600a5b13024801d81d0.bmf",
-      "persistent": false
+      "size": 48,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_lock_open-f0abc318b84edf5355921bf41304204d6a8805227f3c01da0b638c1b8749686f.bmf",
+      "persistent": true
     },
     "nf-md-wifi_cog": {
       "codepoint": 988862,
-      "size": 20,
-      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_cog-24ea5dede97aaad6278f8a4565ba53c099c963af800efb28196ed0610aed18c2.bmf",
+      "size": 48,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_cog-6bc484dbcdc3850bd5f050aa995fc741d8c669960047e2c3a75fe3b5bef42428.bmf",
       "persistent": true
     },
     "nf-md-wifi_alert": {
       "codepoint": 988853,
-      "size": 20,
-      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_alert-d1fad189ef6b2aca96b65ca516ef21667c0d726257b4109c4e973bed0cce646c.bmf",
+      "size": 48,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_alert-e6c2950dde910de62ca8170f945a4fd3ee9386819b962c2be9c7903fd7acb230.bmf",
       "persistent": true
     },
     "nf-md-wifi_sync": {
       "codepoint": 988871,
-      "size": 20,
-      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_sync-713590059f0f97d56568d58ebe2324d1c577348fee1e6ec60ad7963eadfa17ca.bmf",
+      "size": 48,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_sync-bca943ed42d8b3cd316683970fcb08f46e1de135213ea78cc45595604ce9dd08.bmf",
       "persistent": true
     },
     "nf-md-connection": {
       "codepoint": 988694,
-      "size": 20,
-      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-connection-18e39d023fbaa5f1bf16468436424346ae791e73d90a88dc8e037e04790fef8a.bmf",
-      "persistent": false
+      "size": 48,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-connection-769b3b70f5b7a328a457344d92737b9380045ca7e9d333dc8ebdf6bedc6c74cf.bmf",
+      "persistent": true
     }
   },
-  "icon_font": "FantasqueSansM Nerd Font fallback"
+  "icon_font": "FantasqueSansM Nerd Font Bold fallback"
 }
