@@ -3,8 +3,8 @@
   "algorithm": "sha256",
   "assets": [
     {
-      "path": "index-20627cf5f867fdbf747bda736aa4a7bc63f8a84dd6314fc953dbf7cafa2ba1b1.html",
-      "sha256": "20627cf5f867fdbf747bda736aa4a7bc63f8a84dd6314fc953dbf7cafa2ba1b1",
+      "path": "index-677fea3689a2133a1af85c56f22a3215efe885b58bf324467a31ad4a1aef8560.html",
+      "sha256": "677fea3689a2133a1af85c56f22a3215efe885b58bf324467a31ad4a1aef8560",
       "media_type": "text/html; charset=utf-8"
     },
     {

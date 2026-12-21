@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Esspressive OS settings</title>
+  <link rel="stylesheet" href="style-bf432bbdc9a8bfcc13c0d12ff1ec47de5054d3bcf1c29442ffc1fa494c1ac843.css">
+</head>
+<body>
+  <main>
+    <h1>Esspressive OS settings</h1>
+    <p>Connect to a device over HTTPS. The API password is requested when needed and is never saved.</p>
+    <form id="connection">
+      <label>Device HTTPS origin<input id="origin" type="url" placeholder="https://device.example" required></label>
+      <button type="submit">Load settings</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <form id="settings" hidden>
+      <fieldset><legend>Appearance source</legend>
+        <label>Assets repository (OWNER/REPOSITORY)<input name="assets_repository"></label>
+        <label>Assets branch<input name="assets_branch"></label>
+        <label>Manifest HTTPS URL<input name="appearance_manifest_url" type="url"></label>
+        <label>Wallpaper HTTPS URL<input name="wallpaper_url" type="url"></label>
+        <label>Font cache limit (bytes)<input name="font_cache_limit_bytes" type="number" min="49152" max="1048576"></label>
+      </fieldset>
+      <fieldset><legend>Clock</legend>
+        <label>Family<input name="clock.family"></label>
+        <label>Weight<input name="clock.weight"></label>
+        <label>Size (px)<input name="clock.size" type="number" min="1" max="64"></label>
+        <label>Colour<input name="clock.color" type="color"></label>
+        <label>Centre X (px)<input name="clock.center_x" type="number" min="0" max="239"></label>
+        <label>Baseline Y (px)<input name="clock.baseline_y" type="number" min="0" max="239"></label>
+      </fieldset>
+      <fieldset><legend>Date</legend>
+        <label>Family<input name="date.family"></label>
+        <label>Weight<input name="date.weight"></label>
+        <label>Size (px)<input name="date.size" type="number" min="1" max="64"></label>
+        <label>Colour<input name="date.color" type="color"></label>
+        <label>Centre X (px)<input name="date.center_x" type="number" min="0" max="239"></label>
+        <label>Baseline Y (px)<input name="date.baseline_y" type="number" min="0" max="239"></label>
+      </fieldset>
+      <button type="submit">Save settings</button>
+      <button id="disconnect" type="button">Forget device</button>
+    </form>
+  </main>
+  <script>
+    (() => {
+      const connection = document.querySelector("#connection");
+      const form = document.querySelector("#settings");
+      const status = document.querySelector("#status");
+      let origin = "";
+      let password = "";
+      let documentSettings = {};
+      const setStatus = text => { status.textContent = text; };
+      const cleanOrigin = value => {
+        const url = new URL(value);
+        if (url.protocol !== "https:" || url.username || url.password || url.pathname !== "/" || url.search || url.hash)
+          throw new Error("Enter an HTTPS origin only (for example https://device.example).");
+        return url.origin;
+      };
+      async function request(method, body) {
+        const response = await fetch(`${origin}/api/v1/settings`, {
+          method,
+          headers: { "Accept": "application/json", ...(body ? {"Content-Type": "application/json"} : {}),
+            ...(password ? {"Authorization": `Bearer ${password}`} : {}) },
+          body: body ? JSON.stringify(body) : undefined,
+          cache: "no-store",
+          credentials: "omit",
+          referrerPolicy: "no-referrer"
+        });
+        if (response.status === 401 || response.status === 403) throw new Error("Authentication failed. Check the device password.");
+        if (!response.ok) throw new Error(`Device API returned HTTP ${response.status}.`);
+        return response.status === 204 ? {} : response.json();
+      }
+      async function authenticated(method, body) {
+        try {
+          try { return await request(method, body); }
+          catch (error) {
+            if (!/Authentication failed/.test(error.message)) throw error;
+            password = window.prompt("Device API password (kept only in memory for this request):") || "";
+            if (!password) throw new Error("Password required.");
+            return await request(method, body);
+          }
+        } finally { password = ""; }
+      }
+      function flatten(settings) {
+        documentSettings = structuredClone(settings);
+        for (const name of ["assets_repository", "assets_branch", "appearance_manifest_url", "wallpaper_url", "font_cache_limit_bytes"])
+          form.elements.namedItem(name).value = settings[name] ?? "";
+        for (const section of ["clock", "date"])
+          for (const key of ["family", "weight", "size", "color", "center_x", "baseline_y"])
+            form.elements.namedItem(`${section}.${key}`).value = settings[section]?.[key] ?? "";
+      }
+      function collect() {
+        const result = structuredClone(documentSettings);
+        for (const name of ["assets_repository", "assets_branch", "appearance_manifest_url", "wallpaper_url"])
+          result[name] = form.elements.namedItem(name).value.trim();
+        result.font_cache_limit_bytes = Number(form.elements.namedItem("font_cache_limit_bytes").value);
+        for (const section of ["clock", "date"]) {
+          result[section] ||= {};
+          result[section].family = form.elements.namedItem(`${section}.family`).value.trim();
+          result[section].weight = form.elements.namedItem(`${section}.weight`).value.trim();
+          result[section].color = form.elements.namedItem(`${section}.color`).value;
+          for (const key of ["size", "center_x", "baseline_y"])
+            result[section][key] = Number(form.elements.namedItem(`${section}.${key}`).value);
+        }
+        return result;
+      }
+      connection.addEventListener("submit", async event => {
+        event.preventDefault();
+        password = "";
+        try {
+          origin = cleanOrigin(document.querySelector("#origin").value.trim());
+          const settings = await authenticated("GET");
+          flatten(settings);
+          form.hidden = false;
+          setStatus("Settings loaded. Secret values are not returned or displayed by this page.");
+        } catch (error) { setStatus(error.message); password = ""; }
+      });
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        try {
+          const result = await authenticated("PUT", collect());
+          if (result && Object.keys(result).length) flatten(result);
+          setStatus("Settings saved.");
+        } catch (error) { setStatus(error.message); }
+      });
+      document.querySelector("#disconnect").addEventListener("click", () => {
+        password = ""; origin = ""; documentSettings = {}; form.reset(); form.hidden = true;
+        document.querySelector("#origin").value = ""; setStatus("Device credentials forgotten.");
+      });
+    })();
+  </script>
+</body>
+</html>

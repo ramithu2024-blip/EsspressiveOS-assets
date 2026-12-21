@@ -105,7 +105,7 @@ The top-level fields are:
 | --- | --- |
 | `schema` | Must be `1`. |
 | `wallpaper_url` | HTTPS URL of the wallpaper asset. |
-| `font_cache_limit_bytes` | Device cache budget, from 49,152 through 1,572,864 bytes. |
+| `font_cache_limit_bytes` | Device cache budget, from 49,152 through 1,048,576 bytes. |
 | `clock` | Clock font and placement settings. |
 | `date` | Date font and placement settings. |
 
