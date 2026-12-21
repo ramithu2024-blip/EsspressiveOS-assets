@@ -11,6 +11,23 @@ The upstream SIL Open Font License 1.1 notice is preserved in
 `0123456789:-` glyphs used by the on-device clock and date and converts them to
 4-bit antialiased coverage maps.
 
+## Nerd Font status glyphs
+
+`nf-md-wifi` (U+F05A9), `nf-md-wifi_lock` (U+F16BF),
+`nf-md-wifi_lock_open` (U+F16C0), `nf-md-wifi_cog` (U+F16BE),
+`nf-md-wifi_alert` (U+F16B5), `nf-md-wifi_sync` (U+F16C7), and
+`nf-md-connection` (U+F1616) are official Nerd Fonts glyph names/codepoints,
+rasterized as compact BMF2
+glyph batches from the selected Nerd Font-compatible text face or the
+FantasqueSansM Nerd Font fallback. No SVG approximations are used. Nerd Fonts
+collects glyphs from multiple upstream projects under their respective
+licenses; see the Nerd Fonts licensing and license audit for attribution and
+redistribution terms:
+<https://github.com/ryanoasis/nerd-fonts/blob/master/LICENSE> and
+<https://github.com/ryanoasis/nerd-fonts/blob/master/license-audit.md>.
+The original fallback font and its SIL Open Font License 1.1 notice are
+bundled only with the host-side companion app, not with the ESP firmware.
+
 ## Storm wallpaper
 
 `storm-240x240-rgb565be.bin` is a center-cropped, Lanczos-resized and RGB565

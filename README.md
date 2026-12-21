@@ -45,7 +45,7 @@ compatibility with current firmware/BMF1 consumers.
 ### WebUI files
 
 `webui/index.html` and `webui/style.css` are the normal setup UI source assets.
-The checked-in `index-20627cf5f867fdbf747bda736aa4a7bc63f8a84dd6314fc953dbf7cafa2ba1b1.html`
+The checked-in `index-0f8dae46edf32d31c0e88ee7f681d292ab533ccb872f06776baeae2257a19c91.html`
 and `style-bf432bbdc9a8bfcc13c0d12ff1ec47de5054d3bcf1c29442ffc1fa494c1ac843.css`
 files are content-addressed snapshots (SHA-256 of exact file bytes); their HTML
 links to the matching stylesheet. Keep unhashed source names in this
@@ -55,8 +55,9 @@ whenever source bytes change. Serve files as `text/html; charset=utf-8` and
 The embedded recovery page remains firmware-owned and should not be replaced
 by a downloaded UI when the configured source is unavailable or untrusted.
 
-The UI form currently exposes Wi-Fi credentials and the asset repository,
-branch, manifest URL, and wallpaper URL. Clock/date font, colour, size,
+The UI form currently exposes Wi-Fi credentials, timezone, and the asset repository,
+branch, manifest URL, and wallpaper URL. The timezone field uses the supported
+IANA names from firmware and automatically follows DST rules. Clock/date font, colour, size,
 position, and cache budget are appearance-manifest settings (see below).
 Firmware integration must validate inputs and must not treat downloaded
 content as trusted executable code merely because it arrived over HTTPS.
@@ -113,6 +114,16 @@ Each `clock` and `date` object has `family`, `weight`, `size`, `color`,
 `center_x`, `baseline_y`, and `batch_url`. The source template additionally
 has `source`, used only by the generator.
 
+Icons use official Nerd Fonts codepoints, never hand-drawn approximations.
+`wifi_sync`, `wifi_alert`, and `wifi_cog` are the only persistent icon batches;
+other declared icon batches are fetched when requested and kept in RAM only.
+The generator checks both selected text fonts for all requested icon
+codepoints. It uses the selected font for icons only when coverage is complete;
+otherwise it rasterizes icons from the official FantasqueSansM Nerd Font
+fallback. Set `icon_font` in the source manifest to an explicit local font path
+to override automatic selection. This path is generation-time metadata: only
+small antialiased glyph batches are published, never a complete font file.
+
 * **Colour:** Set `color` to a six-digit RGB hex string such as `"#cdd6f4"`.
 * **Font family and weight:** Set the descriptive `family` and `weight` fields
   to match the font file you choose. The generator selects the actual face
@@ -128,19 +139,22 @@ has `source`, used only by the generator.
   `storm-240x240-rgb565be.bin` is a 240×240 RGB565 big-endian image; use a
   compatible 240×240 RGB565 big-endian asset for a replacement.
 
-## Generate optimized BMF1 font batches
+## Generate optimized BMF font batches
 
-The included `tools/build_appearance_assets.py` uses Python 3 and Pillow. It
+The included `tools/build_appearance_assets.py` uses Python 3, Pillow, and
+fontTools. It
 reads local font files referenced by `source` in the input manifest and emits
-only the characters `0123456789:-`, which cover the clock and date. Coverage is
-quantized to 4-bit alpha and packed into BMF1 records with a CRC-32, keeping the
-downloaded batches small.
+only the characters needed for clock/date plus explicitly required icons.
+Coverage is quantized to 4-bit alpha and packed with a CRC-32. BMP text uses
+the backward-compatible BMF1 layout; supplementary-plane Nerd Font icons use
+BMF2 records with 32-bit Unicode codepoints.
 
-Install Pillow in your Python environment if needed, then run from the
-repository root:
+Install the Python requirements and ensure the official FantasqueSansM Nerd
+Font is installed (or pass its TTF path with `--fallback-icon-font`), then run
+from the repository root:
 
 ```sh
-python -m pip install Pillow
+python -m pip install -r tools/requirements.txt
 python tools/build_appearance_assets.py appearance-v1.json --output generated-appearance
 ```
 
@@ -148,6 +162,7 @@ The output directory contains:
 
 * `font-clock.bmf`
 * `font-date.bmf`
+* seven `icon-nf-md-<name>-<sha256>.bmf` batches
 * `appearance-v1.json`
 
 The generated manifest removes the local `source` fields and sets each
@@ -161,10 +176,33 @@ the matching batch in your fork, for example:
 "batch_url": "https://raw.githubusercontent.com/OWNER/EsspressiveOS-assets/main/font-clock.bmf"
 ```
 
-Do this separately for `clock` and `date`, using `font-date.bmf` for the date.
+Do this separately for `clock` and `date`, using `font-date.bmf` for the date;
+for icons keep the SHA-256 filename unchanged when constructing the URL.
 Also set `wallpaper_url` to the raw HTTPS URL of the wallpaper in your fork if
 you are hosting a custom one. Keep the source template (`appearance-v1.json`)
 with valid local `source` paths so you can reproduce the BMF1 files later.
+
+The stock Wi-Fi icon names map to official Nerd Fonts codepoints:
+
+| Name | Codepoint | Cache |
+| --- | --- | --- |
+| `nf-md-wifi` | U+F05A9 | RAM only |
+| `nf-md-wifi_lock` | U+F16BF | RAM only |
+| `nf-md-wifi_lock_open` | U+F16C0 | RAM only |
+| `nf-md-wifi_cog` | U+F16BE | persistent |
+| `nf-md-wifi_alert` | U+F16B5 | persistent |
+| `nf-md-wifi_sync` | U+F16C7 | persistent |
+| `nf-md-connection` | U+F1616 | RAM only |
+
+Only the three `nf-md-wifi_cog`, `nf-md-wifi_alert`, and `nf-md-wifi_sync`
+entries may set `persistent: true`. Other icon batches are
+fetched when requested, held in RAM, and explicitly released by the firmware
+when no longer needed. They are not downloaded in the display render loop.
+The generator checks actual cmap coverage of the selected text font(s); if
+they do not contain all icon glyphs, it automatically uses the official
+FantasqueSansM Nerd Font fallback. Set `icon_font` in the input manifest to a
+local TTF/OTF path to override this selection. The full fallback font is a
+generator input only; output contains glyph batches, never a full font.
 
 ### Font source licensing
 

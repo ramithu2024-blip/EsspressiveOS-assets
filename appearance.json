@@ -19,5 +19,50 @@
     "center_x": 120,
     "baseline_y": 174,
     "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-date.bmf"
-  }
+  },
+  "icons": {
+    "nf-md-wifi": {
+      "codepoint": 984489,
+      "size": 20,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi-893874470e33ffadb1a333bd563747bd1192b14461335d075f5f721c62e3a333.bmf",
+      "persistent": false
+    },
+    "nf-md-wifi_lock": {
+      "codepoint": 988863,
+      "size": 20,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_lock-9b1b70f22c6b01dffe13dd85a38c949b6df7a2537fe91acc68ac381b5b7dd45b.bmf",
+      "persistent": false
+    },
+    "nf-md-wifi_lock_open": {
+      "codepoint": 988864,
+      "size": 20,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_lock_open-6fcd86109548814eb3547920e877499cb82a46b356c9a600a5b13024801d81d0.bmf",
+      "persistent": false
+    },
+    "nf-md-wifi_cog": {
+      "codepoint": 988862,
+      "size": 20,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_cog-24ea5dede97aaad6278f8a4565ba53c099c963af800efb28196ed0610aed18c2.bmf",
+      "persistent": true
+    },
+    "nf-md-wifi_alert": {
+      "codepoint": 988853,
+      "size": 20,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_alert-d1fad189ef6b2aca96b65ca516ef21667c0d726257b4109c4e973bed0cce646c.bmf",
+      "persistent": true
+    },
+    "nf-md-wifi_sync": {
+      "codepoint": 988871,
+      "size": 20,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-wifi_sync-713590059f0f97d56568d58ebe2324d1c577348fee1e6ec60ad7963eadfa17ca.bmf",
+      "persistent": true
+    },
+    "nf-md-connection": {
+      "codepoint": 988694,
+      "size": 20,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/icon-nf-md-connection-18e39d023fbaa5f1bf16468436424346ae791e73d90a88dc8e037e04790fef8a.bmf",
+      "persistent": false
+    }
+  },
+  "icon_font": "FantasqueSansM Nerd Font fallback"
 }

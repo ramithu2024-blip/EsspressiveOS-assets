@@ -18,6 +18,28 @@
     <p id="status" role="status" aria-live="polite"></p>
     <form id="settings" hidden>
       <fieldset><legend>Appearance source</legend>
+        <label>Timezone (IANA)
+          <select name="timezone">
+            <option>Etc/UTC</option>
+            <option>America/Anchorage</option><option>America/Chicago</option>
+            <option>America/Denver</option><option>America/Los_Angeles</option>
+            <option>America/Mexico_City</option><option>America/New_York</option>
+            <option>America/Phoenix</option><option>America/Sao_Paulo</option>
+            <option>America/Toronto</option><option>America/Vancouver</option>
+            <option>Asia/Bangkok</option><option>Asia/Dubai</option>
+            <option>Asia/Hong_Kong</option><option>Asia/Kathmandu</option>
+            <option>Asia/Kolkata</option><option>Asia/Seoul</option>
+            <option>Asia/Shanghai</option><option>Asia/Singapore</option>
+            <option>Asia/Tokyo</option><option>Australia/Adelaide</option>
+            <option>Australia/Brisbane</option><option>Australia/Perth</option>
+            <option>Australia/Sydney</option><option>Europe/Berlin</option>
+            <option>Europe/Dublin</option><option>Europe/Helsinki</option>
+            <option>Europe/London</option><option>Europe/Moscow</option>
+            <option>Europe/Paris</option><option>Europe/Reykjavik</option>
+            <option>Africa/Johannesburg</option><option>Pacific/Auckland</option>
+            <option>Pacific/Honolulu</option>
+          </select>
+        </label>
         <label>Assets repository (OWNER/REPOSITORY)<input name="assets_repository"></label>
         <label>Assets branch<input name="assets_branch"></label>
         <label>Manifest HTTPS URL<input name="appearance_manifest_url" type="url"></label>
@@ -86,15 +108,16 @@
       }
       function flatten(settings) {
         documentSettings = structuredClone(settings);
-        for (const name of ["assets_repository", "assets_branch", "appearance_manifest_url", "wallpaper_url", "font_cache_limit_bytes"])
-          form.elements.namedItem(name).value = settings[name] ?? "";
+        for (const name of ["timezone", "assets_repository", "assets_branch", "appearance_manifest_url", "wallpaper_url", "font_cache_limit_bytes"])
+          form.elements.namedItem(name).value =
+            settings[name] ?? (name === "timezone" ? "Etc/UTC" : "");
         for (const section of ["clock", "date"])
           for (const key of ["family", "weight", "size", "color", "center_x", "baseline_y"])
             form.elements.namedItem(`${section}.${key}`).value = settings[section]?.[key] ?? "";
       }
       function collect() {
         const result = structuredClone(documentSettings);
-        for (const name of ["assets_repository", "assets_branch", "appearance_manifest_url", "wallpaper_url"])
+        for (const name of ["timezone", "assets_repository", "assets_branch", "appearance_manifest_url", "wallpaper_url"])
           result[name] = form.elements.namedItem(name).value.trim();
         result.font_cache_limit_bytes = Number(form.elements.namedItem("font_cache_limit_bytes").value);
         for (const section of ["clock", "date"]) {
