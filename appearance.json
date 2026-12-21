@@ -9,7 +9,7 @@
     "color": "#cdd6f4",
     "center_x": 120,
     "baseline_y": 120,
-    "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-clock.bmf"
+    "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-clock-0245745cef2f8315f10a957b47784dfe562aaa92f7ea57fe66bcfc3e43778b6c.bmf"
   },
   "date": {
     "family": "Fantasque Sans Mono",
@@ -18,7 +18,7 @@
     "color": "#a6adc8",
     "center_x": 120,
     "baseline_y": 174,
-    "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-date.bmf"
+    "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-date-2dfc316b2c31f5d48238e0ab5e87d9ec14ecfbfaf38c2971f6c10d988ed72d62.bmf"
   },
   "icons": {
     "nf-md-wifi": {

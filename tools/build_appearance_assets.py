@@ -13,7 +13,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
 
-CHARS = "0123456789:-"
+CLOCK_CHARS = "0123456789:AMP "
+DATE_CHARS = "0123456789:-ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz, "
 NERD_GLYPHS = {
     "nf-md-wifi": 0xF05A9, "nf-md-wifi_lock": 0xF16BF,
     "nf-md-wifi_lock_open": 0xF16C0, "nf-md-wifi_cog": 0xF16BE,
@@ -34,7 +35,7 @@ def font_coverage(source: Path) -> set[int]:
         font.close()
 
 
-def make_batch(source: Path, size: int, glyphs: str = CHARS) -> bytes:
+def make_batch(source: Path, size: int, glyphs: str) -> bytes:
     face = ImageFont.truetype(str(source), size)
     version = 2 if any(ord(ch) > 0xffff for ch in glyphs) else 1
     record = RECORD_V2 if version == 2 else RECORD_V1
@@ -79,12 +80,17 @@ def build(manifest_path: Path, output: Path,
     if manifest.get("schema") != 1:
         raise ValueError("Expected manifest schema 1")
     output.mkdir(parents=True, exist_ok=True)
+    text_files = {}
     for name in ("clock", "date"):
         spec = manifest[name]
         # A source file can be supplied as a local path, or a URL. URL resources are
         # fetched only when explicitly named by the user in their manifest.
         source = local_font(manifest_path, spec["source"])
-        (output / f"font-{name}.bmf").write_bytes(make_batch(source, spec["size"]))
+        glyphs = CLOCK_CHARS if name == "clock" else DATE_CHARS
+        batch = make_batch(source, spec["size"], glyphs)
+        filename = f"font-{name}-{hashlib.sha256(batch).hexdigest()}.bmf"
+        (output / filename).write_bytes(batch)
+        text_files[name] = filename
     requested = {**{name: {"codepoint": cp, "size": 20}
                     for name, cp in NERD_GLYPHS.items()}, **manifest.get("icons", {})}
     needed = {int(item["codepoint"]) for item in requested.values()}
@@ -114,7 +120,7 @@ def build(manifest_path: Path, output: Path,
     published = dict(manifest)
     for name in ("clock", "date"):
         published[name] = {key: value for key, value in manifest[name].items() if key != "source"}
-        published[name]["batch_url"] = f"font-{name}.bmf"
+        published[name]["batch_url"] = text_files[name]
     published["icons"] = {
         name: {"codepoint": int(item["codepoint"]),
                "size": int(item.get("size", 20)),
