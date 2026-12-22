@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "colors": {
+    "clock": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/palette-values/clock.json",
+    "date": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/palette-values/date.json",
+    "wifi": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/palette-values/wifi.json",
+    "companion": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/palette-values/companion.json"
+  }
+}

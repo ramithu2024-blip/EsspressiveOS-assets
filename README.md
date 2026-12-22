@@ -42,6 +42,52 @@ updating bytes, publish a new name and update all referring URLs. Existing
 `appearance.json`, `font-clock.bmf` and `font-date.bmf` are retained for
 compatibility with current firmware/BMF1 consumers.
 
+### Independently hosted colour palette
+
+`appearance.json` has a `palette_url` HTTPS URL. Its `palette.json` index
+follows `palette.schema.json` and contains HTTPS URLs for exactly `clock`,
+`date`, `wifi`, and `companion`. Each URL returns a small JSON document
+`{"schema":1,"value":"#RRGGBB"}` validated by `palette-value.schema.json`.
+The appearance fields `clock.color`, `date.color`, `status_bar.wifi.color`,
+and `status_bar.companion.color` are keys into that index, not literal colours.
+Firmware can fetch only the clock/date and current Wi-Fi colour; fetch
+`companion` only while that indicator is active. The palette is deliberately
+separate from the appearance manifest and can be hosted on any generic HTTPS
+static host.
+
+`palette-source.json` is the editable colour template. Regenerate an index
+and its four individually downloadable values with:
+
+```sh
+python tools/build_palette.py palette-source.json \
+  --base-url https://HOST/PATH/palette-values --output generated-palette-values
+```
+
+Publish the generated value files at the supplied base URL and publish its
+`palette.json` alongside `appearance.json`; set `palette_url` to the actual
+HTTPS URL of that index. The checked-in `palette.json` and `palette-values/`
+are the stock example. Update their URLs when hosting a fork.
+
+### HTTP error screens
+
+`error-screens/http-<status>.png` provides 240×240 RGB PNG screens, and
+`error-screens/http-<status>.rgb565be` provides matching row-major RGB565
+big-endian binary screens, for actual HTTP statuses 400, 401, 403, 404, 429,
+500, 501, and 503. Each `.rgb565be` file is exactly 115,200 bytes (240×240×2)
+with no header, so firmware can stream it directly to a matching display.
+For example, the stock-host URLs are
+`https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/error-screens/http-404.rgb565be`
+and
+`https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/error-screens/http-404.png`;
+replace the repository path when hosting a fork. These are
+generic device-display assets, not an invented status-code catalogue. The
+messages offer a concise next step where applicable. `tools/build_error_screens.py`
+rebuilds both formats from the same locally drawn source artwork and text using Pillow. The designs
+are original and © 2026 EsspressiveOS-assets contributors, licensed under
+CC0 1.0 Universal (public domain dedication); no third-party artwork is used.
+The renderer uses DejaVu Sans from the host when available, with Pillow's
+built-in bitmap font as fallback.
+
 ### WebUI files
 
 `webui/index.html` and `webui/style.css` are the normal setup UI source assets.
@@ -55,12 +101,11 @@ whenever source bytes change. Serve files as `text/html; charset=utf-8` and
 The embedded recovery page remains firmware-owned and should not be replaced
 by a downloaded UI when the configured source is unavailable or untrusted.
 
-The UI form currently exposes Wi-Fi credentials, timezone, and the asset repository,
-branch, manifest URL, and wallpaper URL. The timezone field uses the supported
-IANA names from firmware and automatically follows DST rules. Clock/date font, colour, size,
-position, and cache budget are appearance-manifest settings (see below).
-Firmware integration must validate inputs and must not treat downloaded
-content as trusted executable code merely because it arrived over HTTPS.
+The hosted preview UI exposes Wi-Fi credential fields, but the current firmware
+does not load this UI and its open-HTTP recovery endpoint rejects writes before
+reading a body. Do not use a browser form to send credentials to the device.
+Clock/date font, colour, size, position, and cache budget are
+appearance-manifest settings (see below).
 
 ### Settings API used by the hosted UI
 
@@ -92,8 +137,8 @@ trusting a cached copy. The index snapshot links directly to the hashed CSS.
 
 * [EsspressiveOS firmware](https://github.com/ramithu2024-blip/EsspressiveOS)
   owns the device, configuration workflow, and embedded recovery portal.
-* [EsspressiveOS app](https://github.com/ramithu2024-blip/EsspressiveOS-app)
-  contains the companion application.
+* [EspOS Tether](https://github.com/ramithu2024-blip/EsspressiveOS-app)
+  contains the Flutter companion application.
 
 `appearance-v1.json` is the editable source template. `appearance.json` is the
 published manifest consumed by the device. Both use schema version 1; the
@@ -106,6 +151,7 @@ The top-level fields are:
 | --- | --- |
 | `schema` | Must be `1`. |
 | `wallpaper_url` | HTTPS URL of the wallpaper asset. |
+| `palette_url` | HTTPS URL of the separate palette index. |
 | `font_cache_limit_bytes` | Device cache budget, from 49,152 through 1,048,576 bytes. |
 | `clock` | Clock font and placement settings. |
 | `date` | Date font and placement settings. |
@@ -132,7 +178,9 @@ fallback. Set `icon_font` in the source manifest to an explicit local font path
 to override automatic selection. This path is generation-time metadata: only
 small antialiased glyph batches are published, never a complete font file.
 
-* **Colour:** Set `color` to a six-digit RGB hex string such as `"#cdd6f4"`.
+* **Colour:** `color` is a palette key (`clock`, `date`, `wifi`, or
+  `companion`). Edit the matching value in `palette-source.json`, then
+  regenerate and publish the individual colour documents and palette index.
 * **Font family and weight:** Set the descriptive `family` and `weight` fields
   to match the font file you choose. The generator selects the actual face
   using `source`; these descriptive fields do not load a font on-device.

@@ -4,62 +4,189 @@
   "title": "Esspressive OS appearance manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "wallpaper_url", "font_cache_limit_bytes", "clock", "date"],
-    "properties": {
-    "schema": { "const": 1 },
-    "wallpaper_url": { "type": "string", "maxLength": 255, "pattern": "^https://" },
-    "font_cache_limit_bytes": { "type": "integer", "minimum": 49152, "maximum": 1048576 },
-    "icon_font": { "type": "string", "minLength": 1, "maxLength": 255 },
+  "required": [
+    "schema",
+    "wallpaper_url",
+    "palette_url",
+    "font_cache_limit_bytes",
+    "clock",
+    "date"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "wallpaper_url": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^https://"
+    },
+    "font_cache_limit_bytes": {
+      "type": "integer",
+      "minimum": 49152,
+      "maximum": 1048576
+    },
+    "icon_font": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
     "status_bar": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["wifi", "companion"],
+      "required": [
+        "wifi",
+        "companion"
+      ],
       "properties": {
-        "wifi": { "$ref": "#/$defs/statusIcon" },
-        "companion": { "$ref": "#/$defs/statusIcon" }
+        "wifi": {
+          "$ref": "#/$defs/statusIcon"
+        },
+        "companion": {
+          "$ref": "#/$defs/statusIcon"
+        }
       }
     },
-    "clock": { "$ref": "#/$defs/face" },
-    "date": { "$ref": "#/$defs/face" },
+    "clock": {
+      "$ref": "#/$defs/face"
+    },
+    "date": {
+      "$ref": "#/$defs/face"
+    },
     "icons": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": ["codepoint", "size", "batch_url", "persistent"],
+        "required": [
+          "codepoint",
+          "size",
+          "batch_url",
+          "persistent"
+        ],
         "properties": {
-          "codepoint": { "type": "integer", "minimum": 32, "maximum": 1114111 },
-          "size": { "type": "integer", "minimum": 1, "maximum": 64 },
-          "batch_url": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^https://" },
-          "persistent": { "type": "boolean" }
+          "codepoint": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 1114111
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "batch_url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^https://"
+          },
+          "persistent": {
+            "type": "boolean"
+          }
         }
       }
+    },
+    "palette_url": {
+      "type": "string",
+      "minLength": 9,
+      "maxLength": 512,
+      "pattern": "^https://"
     }
   },
   "$defs": {
     "statusIcon": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["size", "color", "center_x", "center_y"],
+      "required": [
+        "size",
+        "color",
+        "center_x",
+        "center_y"
+      ],
       "properties": {
-        "size": { "type": "integer", "minimum": 1, "maximum": 64 },
-        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-        "center_x": { "type": "integer", "minimum": 0, "maximum": 239 },
-        "center_y": { "type": "integer", "minimum": 0, "maximum": 239 }
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "clock",
+            "date",
+            "wifi",
+            "companion"
+          ]
+        },
+        "center_x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 239
+        },
+        "center_y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 239
+        }
       }
     },
     "face": {
       "type": "object",
       "additionalProperties": false,
-        "required": ["family", "weight", "size", "color", "center_x", "baseline_y", "batch_url"],
+      "required": [
+        "family",
+        "weight",
+        "size",
+        "color",
+        "center_x",
+        "baseline_y",
+        "batch_url"
+      ],
       "properties": {
-        "family": { "type": "string", "minLength": 1, "maxLength": 64 },
-        "weight": { "type": "string", "minLength": 1, "maxLength": 32 },
-        "size": { "type": "integer", "minimum": 1, "maximum": 64 },
-        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-        "center_x": { "type": "integer", "minimum": 0, "maximum": 239 },
-        "baseline_y": { "type": "integer", "minimum": 0, "maximum": 239 },
-        "batch_url": { "type": "string", "minLength": 1, "maxLength": 512, "pattern": "^https://" },
-        "source": { "type": "string", "minLength": 1 }
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "weight": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "clock",
+            "date",
+            "wifi",
+            "companion"
+          ]
+        },
+        "center_x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 239
+        },
+        "baseline_y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 239
+        },
+        "batch_url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^https://"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }

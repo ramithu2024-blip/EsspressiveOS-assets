@@ -5,13 +5,13 @@
   "status_bar": {
     "wifi": {
       "size": 48,
-      "color": "#cdd6f4",
+      "color": "wifi",
       "center_x": 120,
       "center_y": 32
     },
     "companion": {
       "size": 48,
-      "color": "#89dceb",
+      "color": "companion",
       "center_x": 160,
       "center_y": 32
     }
@@ -21,7 +21,7 @@
     "weight": "Bold",
     "source": "fonts/FantasqueSansMono-Bold.ttf",
     "size": 64,
-    "color": "#cdd6f4",
+    "color": "clock",
     "center_x": 120,
     "baseline_y": 120,
     "batch_url": "https://raw.githubusercontent.com/OWNER/EsspressiveOS-assets/main/font-clock.bmf"
@@ -31,9 +31,10 @@
     "weight": "Regular",
     "source": "fonts/FantasqueSansMono-Regular.ttf",
     "size": 20,
-    "color": "#a6adc8",
+    "color": "date",
     "center_x": 120,
     "baseline_y": 174,
     "batch_url": "https://raw.githubusercontent.com/OWNER/EsspressiveOS-assets/main/font-date.bmf"
-  }
+  },
+  "palette_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/palette.json"
 }

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "palette.schema.json",
+  "title": "Esspressive OS palette index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "colors"],
+  "properties": {
+    "schema": { "const": 1 },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clock", "date", "wifi", "companion"],
+      "properties": {
+        "clock": { "$ref": "#/$defs/url" },
+        "date": { "$ref": "#/$defs/url" },
+        "wifi": { "$ref": "#/$defs/url" },
+        "companion": { "$ref": "#/$defs/url" }
+      }
+    }
+  },
+  "$defs": { "url": { "type": "string", "minLength": 9, "pattern": "^https://" } }
+}

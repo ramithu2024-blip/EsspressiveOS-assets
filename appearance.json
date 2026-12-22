@@ -5,13 +5,13 @@
   "status_bar": {
     "wifi": {
       "size": 48,
-      "color": "#cdd6f4",
+      "color": "wifi",
       "center_x": 120,
       "center_y": 32
     },
     "companion": {
       "size": 48,
-      "color": "#89dceb",
+      "color": "companion",
       "center_x": 160,
       "center_y": 32
     }
@@ -20,7 +20,7 @@
     "family": "Fantasque Sans Mono",
     "weight": "Bold",
     "size": 64,
-    "color": "#cdd6f4",
+    "color": "clock",
     "center_x": 120,
     "baseline_y": 120,
     "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-clock-0245745cef2f8315f10a957b47784dfe562aaa92f7ea57fe66bcfc3e43778b6c.bmf"
@@ -29,7 +29,7 @@
     "family": "Fantasque Sans Mono",
     "weight": "Regular",
     "size": 20,
-    "color": "#a6adc8",
+    "color": "date",
     "center_x": 120,
     "baseline_y": 174,
     "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-date-2dfc316b2c31f5d48238e0ab5e87d9ec14ecfbfaf38c2971f6c10d988ed72d62.bmf"
@@ -78,5 +78,6 @@
       "persistent": true
     }
   },
-  "icon_font": "FantasqueSansM Nerd Font Bold fallback"
+  "icon_font": "FantasqueSansM Nerd Font Bold fallback",
+  "palette_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/palette.json"
 }
