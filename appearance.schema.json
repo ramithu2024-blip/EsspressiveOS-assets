@@ -186,6 +186,28 @@
         "source": {
           "type": "string",
           "minLength": 1
+        },
+        "meridiem": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["size", "color", "spacing", "batch_url"],
+          "properties": {
+            "size": {"type": "integer", "minimum": 1, "maximum": 64},
+            "color": {
+              "type": "string",
+              "anyOf": [
+                {"enum": ["clock", "date", "wifi", "companion"]},
+                {"pattern": "^#[0-9A-Fa-f]{6}$"}
+              ]
+            },
+            "spacing": {"type": "integer", "minimum": 0, "maximum": 32},
+            "batch_url": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^https://"
+            }
+          }
         }
       }
     }

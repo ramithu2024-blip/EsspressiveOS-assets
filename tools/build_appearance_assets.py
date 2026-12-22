@@ -13,7 +13,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
 
-CLOCK_CHARS = "0123456789:AMP "
+CLOCK_CHARS = "0123456789:"
+MERIDIEM_CHARS = "AMP "
 DATE_CHARS = "0123456789:-ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz, "
 NERD_GLYPHS = {
     "nf-md-wifi": 0xF05A9, "nf-md-wifi_lock": 0xF16BF,
@@ -87,10 +88,24 @@ def build(manifest_path: Path, output: Path,
         # fetched only when explicitly named by the user in their manifest.
         source = local_font(manifest_path, spec["source"])
         glyphs = CLOCK_CHARS if name == "clock" else DATE_CHARS
+        missing = set(map(ord, glyphs)) - font_coverage(source)
+        if missing:
+            raise ValueError(
+                f"{name} font lacks required glyphs: " +
+                ", ".join(f"U+{cp:04X}" for cp in sorted(missing)))
         batch = make_batch(source, spec["size"], glyphs)
         filename = f"font-{name}-{hashlib.sha256(batch).hexdigest()}.bmf"
         (output / filename).write_bytes(batch)
         text_files[name] = filename
+    clock_spec = manifest["clock"]
+    clock_source = local_font(manifest_path, clock_spec["source"])
+    meridiem_spec = clock_spec.get("meridiem", {})
+    meridiem_size = int(meridiem_spec.get("size", max(1, int(clock_spec["size"]) // 4)))
+    if not set(map(ord, MERIDIEM_CHARS)) <= font_coverage(clock_source):
+        raise ValueError("clock font lacks the AM/PM glyphs required for meridiem")
+    meridiem_batch = make_batch(clock_source, meridiem_size, MERIDIEM_CHARS)
+    meridiem_filename = f"font-meridiem-{hashlib.sha256(meridiem_batch).hexdigest()}.bmf"
+    (output / meridiem_filename).write_bytes(meridiem_batch)
     status_bar = manifest.get("status_bar", {})
     wifi_size = int(status_bar.get("wifi", {}).get("size", 48))
     companion_size = int(status_bar.get("companion", {}).get("size", 48))
@@ -125,6 +140,13 @@ def build(manifest_path: Path, output: Path,
     for name in ("clock", "date"):
         published[name] = {key: value for key, value in manifest[name].items() if key != "source"}
         published[name]["batch_url"] = text_files[name]
+    source_meridiem = manifest["clock"].get("meridiem", {})
+    published["clock"]["meridiem"] = {
+        "size": meridiem_size,
+        "color": source_meridiem.get("color", manifest["clock"].get("color", "clock")),
+        "spacing": int(source_meridiem.get("spacing", 4)),
+        "batch_url": meridiem_filename,
+    }
     published["icons"] = {
         name: {"codepoint": int(item["codepoint"]),
                "size": int(item.get("size", 20)),

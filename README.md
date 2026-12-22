@@ -160,6 +160,11 @@ The top-level fields are:
 Each `clock` and `date` object has `family`, `weight`, `size`, `color`,
 `center_x`, `baseline_y`, and `batch_url`. The source template additionally
 has `source`, used only by the generator.
+The clock object also has a `meridiem` object with its own `size`, `color`,
+`spacing`, and `batch_url`. AM/PM is rendered as a separate small text run on
+the same baseline; its group is centered with the main clock. If omitted,
+generation defaults the meridiem batch to one quarter of the main clock size,
+the clock color, and 4 px of spacing.
 
 Icons use official Nerd Fonts codepoints, never hand-drawn approximations.
 Status glyphs are rasterized at 48px from the bold official FantasqueSansM
@@ -217,13 +222,14 @@ python tools/build_appearance_assets.py appearance-v1.json --output generated-ap
 The output directory contains:
 
 * `font-clock.bmf`
+* `font-meridiem-<sha256>.bmf`
 * `font-date.bmf`
 * seven `icon-nf-md-<name>-<sha256>.bmf` batches
 * `appearance-v1.json`
 
 The generated manifest removes the local `source` fields and sets each
 `batch_url` to the corresponding relative filename. Before publishing, copy
-the two `.bmf` files into the directory where the public manifest will live,
+the generated `.bmf` files into the directory where the public manifest will live,
 and copy the generated manifest there as `appearance.json`. In that published
 manifest, replace each relative `batch_url` with the complete raw HTTPS URL of
 the matching batch in your fork, for example:

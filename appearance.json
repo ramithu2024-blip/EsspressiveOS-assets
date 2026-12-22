@@ -23,7 +23,13 @@
     "color": "clock",
     "center_x": 120,
     "baseline_y": 120,
-    "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-clock-0245745cef2f8315f10a957b47784dfe562aaa92f7ea57fe66bcfc3e43778b6c.bmf"
+    "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-clock-d338f62fc5a5fb2a3dc7ea5326589fd3adda67c86ed656dc3cec6210de9b45bd.bmf",
+    "meridiem": {
+      "size": 16,
+      "color": "clock",
+      "spacing": 4,
+      "batch_url": "https://raw.githubusercontent.com/ramithu2024-blip/EsspressiveOS-assets/main/font-meridiem-ae8b96232099ee816fd580c62bd8c1dccaf9b98c00df8ed50cefb4f40764c63f.bmf"
+    }
   },
   "date": {
     "family": "Fantasque Sans Mono",
