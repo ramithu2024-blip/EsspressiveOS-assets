@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "version": "essos-tz-rules-1",
+  "source": "EsspressiveOS firmware supported IANA/POSIX rule set",
+  "zones": [
+    {
+      "name": "Etc/UTC",
+      "posix": "UTC0"
+    },
+    {
+      "name": "America/Anchorage",
+      "posix": "AKST9AKDT,M3.2.0/2,M11.1.0/2"
+    },
+    {
+      "name": "America/Chicago",
+      "posix": "CST6CDT,M3.2.0/2,M11.1.0/2"
+    },
+    {
+      "name": "America/Denver",
+      "posix": "MST7MDT,M3.2.0/2,M11.1.0/2"
+    },
+    {
+      "name": "America/Los_Angeles",
+      "posix": "PST8PDT,M3.2.0/2,M11.1.0/2"
+    },
+    {
+      "name": "America/Mexico_City",
+      "posix": "CST6"
+    },
+    {
+      "name": "America/New_York",
+      "posix": "EST5EDT,M3.2.0/2,M11.1.0/2"
+    },
+    {
+      "name": "America/Phoenix",
+      "posix": "MST7"
+    },
+    {
+      "name": "America/Sao_Paulo",
+      "posix": "BRT3"
+    },
+    {
+      "name": "America/Toronto",
+      "posix": "EST5EDT,M3.2.0/2,M11.1.0/2"
+    },
+    {
+      "name": "America/Vancouver",
+      "posix": "PST8PDT,M3.2.0/2,M11.1.0/2"
+    },
+    {
+      "name": "Asia/Bangkok",
+      "posix": "ICT-7"
+    },
+    {
+      "name": "Asia/Dubai",
+      "posix": "GST-4"
+    },
+    {
+      "name": "Asia/Hong_Kong",
+      "posix": "HKT-8"
+    },
+    {
+      "name": "Asia/Kathmandu",
+      "posix": "NPT-5:45"
+    },
+    {
+      "name": "Asia/Kolkata",
+      "posix": "IST-5:30"
+    },
+    {
+      "name": "Asia/Seoul",
+      "posix": "KST-9"
+    },
+    {
+      "name": "Asia/Shanghai",
+      "posix": "CST-8"
+    },
+    {
+      "name": "Asia/Singapore",
+      "posix": "SGT-8"
+    },
+    {
+      "name": "Asia/Tokyo",
+      "posix": "JST-9"
+    },
+    {
+      "name": "Australia/Adelaide",
+      "posix": "ACST-9:30ACDT-10:30,M10.1.0/2,M4.1.0/3"
+    },
+    {
+      "name": "Australia/Brisbane",
+      "posix": "AEST-10"
+    },
+    {
+      "name": "Australia/Perth",
+      "posix": "AWST-8"
+    },
+    {
+      "name": "Australia/Sydney",
+      "posix": "AEST-10AEDT,M10.1.0/2,M4.1.0/3"
+    },
+    {
+      "name": "Europe/Berlin",
+      "posix": "CET-1CEST,M3.5.0/2,M10.5.0/3"
+    },
+    {
+      "name": "Europe/Dublin",
+      "posix": "GMT0IST,M3.5.0/1,M10.5.0/2"
+    },
+    {
+      "name": "Europe/Helsinki",
+      "posix": "EET-2EEST,M3.5.0/3,M10.5.0/4"
+    },
+    {
+      "name": "Europe/London",
+      "posix": "GMT0BST,M3.5.0/1,M10.5.0/2"
+    },
+    {
+      "name": "Europe/Moscow",
+      "posix": "MSK-3"
+    },
+    {
+      "name": "Europe/Paris",
+      "posix": "CET-1CEST,M3.5.0/2,M10.5.0/3"
+    },
+    {
+      "name": "Europe/Reykjavik",
+      "posix": "GMT0"
+    },
+    {
+      "name": "Africa/Johannesburg",
+      "posix": "SAST-2"
+    },
+    {
+      "name": "Pacific/Auckland",
+      "posix": "NZST-12NZDT,M9.5.0/2,M4.1.0/3"
+    },
+    {
+      "name": "Pacific/Honolulu",
+      "posix": "HST10"
+    }
+  ]
+}

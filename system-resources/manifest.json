@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "version": "essos-system-resources-1",
+  "resources": {
+    "ERROR_SCREEN_LICENSE.txt": {
+      "sha256": "f2f675297b174577eb2ada821d2a4912843c8e4945920e9fb667f29bed1a2a47",
+      "size": 342
+    },
+    "README.md": {
+      "sha256": "c4b7ef531cc852361646585f1e260be51f54112e1f575a25abea13fabddc388c",
+      "size": 1328
+    },
+    "error-screens/http-400.rgb565be": {
+      "sha256": "0c33f857bf3272e0c20ed68c9ee1e958a87e1578804516819b1f55b00c205764",
+      "size": 115200
+    },
+    "error-screens/http-401.rgb565be": {
+      "sha256": "cc282b8102cd2c5c683839cb574ddcd4b836995f67442abbbadf26c54bc69000",
+      "size": 115200
+    },
+    "error-screens/http-403.rgb565be": {
+      "sha256": "99f73232799016a47a01723d01e2f977a282f6b26467c16876b4a8e6889e3bf1",
+      "size": 115200
+    },
+    "error-screens/http-404.rgb565be": {
+      "sha256": "8995699371d92e44b0d24806b20853223e47cfe7ba1df56a582b47e46eb67d21",
+      "size": 115200
+    },
+    "error-screens/http-429.rgb565be": {
+      "sha256": "2383788c2d4822b153f6d8d6893d1a423b875a12d6b650de8b9b44f408c9c5c7",
+      "size": 115200
+    },
+    "error-screens/http-500.rgb565be": {
+      "sha256": "bd65fb91bd36d58ab1efb1b60908f7cd388062b6cf1515edf607eb05246ea493",
+      "size": 115200
+    },
+    "error-screens/http-501.rgb565be": {
+      "sha256": "1dbb65df3165bd40141da6ab7292bbc260327a2b7995f5ab0c725ca0cbc4879e",
+      "size": 115200
+    },
+    "error-screens/http-503.rgb565be": {
+      "sha256": "1b0adbe720b31f120fae3b1a4ac6241873382d491182665050b0910967b64a52",
+      "size": 115200
+    },
+    "timezone-rules.json": {
+      "sha256": "5e8636be0f7c43f321f155381ea394c9f93422d4c1f929007ec09c6105e78e4b",
+      "size": 2812
+    }
+  }
+}

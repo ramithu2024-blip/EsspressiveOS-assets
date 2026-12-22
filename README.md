@@ -6,6 +6,11 @@ the device downloads that manifest and compact BMF1 glyph batches from the
 URLs in it. Fork this repository to host and customize your own assets without
 changing firmware.
 
+Firmware-owned resources are kept separately in `system-resources/`: the
+versioned integrity manifest, supported timezone rules, and official recovery
+screens. Appearance manifests and community themes must not override that
+namespace. See [`system-resources/README.md`](system-resources/README.md).
+
 The repository also contains the normal setup WebUI in `webui/`. Firmware
 should keep its small embedded recovery portal for recovery/network setup;
 normal UI files belong here and are fetched from a configured HTTPS source.

@@ -1,0 +1,7 @@
+The original HTTP error-screen designs in error-screens/ are dedicated to the
+public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+They contain no third-party artwork. Their short labels and helper text are
+provided without warranty. The PNG pixels are generated locally by
+tools/build_error_screens.py.
