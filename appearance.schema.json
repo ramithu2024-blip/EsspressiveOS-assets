@@ -200,7 +200,7 @@
                 {"pattern": "^#[0-9A-Fa-f]{6}$"}
               ]
             },
-            "spacing": {"type": "integer", "minimum": 0, "maximum": 32},
+            "spacing": {"type": "integer", "minimum": 8, "maximum": 32},
             "batch_url": {
               "type": "string",
               "minLength": 1,

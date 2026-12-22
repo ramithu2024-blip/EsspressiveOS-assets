@@ -164,7 +164,8 @@ The clock object also has a `meridiem` object with its own `size`, `color`,
 `spacing`, and `batch_url`. AM/PM is rendered as a separate small text run on
 the same baseline; its group is centered with the main clock. If omitted,
 generation defaults the meridiem batch to one quarter of the main clock size,
-the clock color, and 4 px of spacing.
+the clock color, and 8 px of spacing. Spacing is measured between the visible
+alpha bounds of the clock and AM/PM glyphs; values from 8–32 px are supported.
 
 Icons use official Nerd Fonts codepoints, never hand-drawn approximations.
 Status glyphs are rasterized at 48px from the bold official FantasqueSansM
